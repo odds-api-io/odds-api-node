@@ -16,7 +16,7 @@ async function outrights() {
   const next = tournaments.find((t) => t.bookmakerCount > 0);
   if (!next) return console.log('No priced tournament right now');
 
-  const odds = await client.getOutrightOdds({ id: next.id, bookmakers: ['DraftKings', 'Betfair Exchange'] });
+  const odds = await client.getOutrightOdds({ id: next.id, bookmakers: ['FanDuel', 'Betfair Exchange'] });
   console.log(`${odds.name} (${odds.date})`);
   for (const [bookmaker, markets] of Object.entries(odds.bookmakers)) {
     for (const market of markets) {

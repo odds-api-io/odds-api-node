@@ -904,7 +904,7 @@ export class OddsAPIClient {
    *
    * @example
    * ```typescript
-   * const odds = await client.getOutrightOdds({ id: 1001, bookmakers: ['DraftKings', 'Betfair Exchange'] });
+   * const odds = await client.getOutrightOdds({ id: 1001, bookmakers: ['FanDuel', 'Betfair Exchange'] });
    * ```
    */
   async getOutrightOdds(params: GetOutrightOddsParams): Promise<OutrightOdds> {

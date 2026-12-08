@@ -363,9 +363,9 @@ describe('outrights', () => {
     const { client, calls, q } = setup([[], odds, results]);
     await client.getOutrights({ sport: 'golf', league: 'pga-tour', status: ['pending', 'live'] });
     assert.deepEqual(q(0), { sport: 'golf', league: 'pga-tour', status: 'pending,live', apiKey: 'secret' });
-    const o = await client.getOutrightOdds({ id: 1001, bookmakers: ['DraftKings', 'Betfair Exchange'] });
+    const o = await client.getOutrightOdds({ id: 1001, bookmakers: ['FanDuel', 'Betfair Exchange'] });
     assert.equal(calls[1].url.pathname, '/v3/outrights/odds');
-    assert.equal(q(1).bookmakers, 'DraftKings,Betfair Exchange');
+    assert.equal(q(1).bookmakers, 'FanDuel,Betfair Exchange');
     const [winner, makeCut] = o.bookmakers['Betfair Exchange'];
     assert.ok(isPriceRunner(winner.odds[0]));
     assert.equal(winner.odds[0].layOdds, '19.00');
