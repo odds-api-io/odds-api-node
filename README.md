@@ -54,7 +54,7 @@ The odds API needs a key from a paid plan. Pick a plan at [**odds-api.io/pricing
 | Esports | CS2, League of Legends, Dota 2 |
 | ...and 30 more | 37 sports in total |
 
-Odds come from **500+ bookmakers**, including Bet365, DraftKings, FanDuel, Betfair, Unibet and SingBet. See the [full coverage list](https://odds-api.io/sportsbooks#coverage).
+Odds come from **500+ bookmakers**, including Bet365, FanDuel, BetMGM, Betfair, Unibet and SingBet. See the [full coverage list](https://odds-api.io/sportsbooks#coverage).
 
 ## Documentation
 
@@ -283,7 +283,7 @@ import { ForbiddenError, isPriceRunner } from 'odds-api-io';
 
 try {
   const tournaments = await client.getOutrights({ sport: 'golf', league: 'pga-tour' });
-  const odds = await client.getOutrightOdds({ id: tournaments[0].id, bookmakers: ['DraftKings', 'Betfair Exchange'] });
+  const odds = await client.getOutrightOdds({ id: tournaments[0].id, bookmakers: ['FanDuel', 'Betfair Exchange'] });
 
   for (const market of odds.bookmakers['Betfair Exchange'] ?? []) {
     // Winner, Top 5, Top 5 (Incl. Ties), Top 10, Top 10 (Incl. Ties), Top 20, Top 20 (Incl. Ties), Make Cut
