@@ -1,5 +1,10 @@
 # Changelog
 
+## 1.6.4 (2026-12-08)
+
+### Docs
+- Updated the bookmaker names used in the README and code examples, and the package keywords.
+
 ## 1.6.3 (2026-11-26)
 
 ### Security
