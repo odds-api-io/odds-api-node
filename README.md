@@ -255,7 +255,7 @@ Included in all paid plans. `getSgpBookmakers()` (`GET /v3/sgp/bookmakers`) retu
 import type { SgpLeg } from 'odds-api-io';
 
 const eventId = 61234567;
-const listed = await client.getSgpLegs({ eventId, bookmakers: ['DraftKings', 'BetMGM'], markets: ['ML', 'Totals'] });
+const listed = await client.getSgpLegs({ eventId, bookmakers: ['BetRivers', 'BetMGM'], markets: ['ML', 'Totals'] });
 // A bookmaker whose legs could not be checked says why; its legs all read eligible: false.
 const books = listed.bookmakers.filter((b) => b.status === 'ok').map((b) => b.bookmaker);
 const eligible = (l: SgpLeg) => books.every((b) => l.bookmakers[b]?.eligible);

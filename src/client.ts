@@ -848,7 +848,7 @@ export class OddsAPIClient {
    *
    * @example
    * ```typescript
-   * const { legs } = await client.getSgpLegs({ eventId: 61234567, bookmakers: ['DraftKings'], markets: ['ML', 'Totals'] });
+   * const { legs } = await client.getSgpLegs({ eventId: 61234567, bookmakers: ['BetRivers'], markets: ['ML', 'Totals'] });
    * ```
    */
   async getSgpLegs(params: GetSgpLegsParams): Promise<SgpLegsResponse> {
@@ -869,7 +869,7 @@ export class OddsAPIClient {
    * ```typescript
    * const { quotes } = await client.quoteSgp({
    *   eventId: 61234567,
-   *   bookmakers: ['DraftKings'],
+   *   bookmakers: ['BetRivers'],
    *   legs: [{ legId: '61234567|ML|||home' }, { legId: '61234567|Totals|221.5||over' }],
    * });
    * ```

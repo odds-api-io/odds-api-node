@@ -325,26 +325,26 @@ describe('settlement', () => {
 
 describe('same game parlays', () => {
   test('getSgpBookmakers and getSgpLegs send GET queries', async () => {
-    const { client, calls, q } = setup([[{ name: 'DraftKings', sports: ['basketball'], maxLegs: 10, jurisdiction: 'US-WV', status: 'live' }], { eventId: 1, status: 'pending', date: '2026-11-14T00:30:00Z', bookmakers: [{ bookmaker: 'DraftKings', status: 'ok' }, { bookmaker: 'Hard Rock', status: 'temporarily_unavailable', retryable: true, nextAction: 'retry_later', reason: 'x', retryAfter: 2 }], legs: [], hasMore: false }]);
+    const { client, calls, q } = setup([[{ name: 'BetRivers', sports: ['basketball'], maxLegs: 10, jurisdiction: 'US-MI', status: 'live' }], { eventId: 1, status: 'pending', date: '2026-11-14T00:30:00Z', bookmakers: [{ bookmaker: 'BetRivers', status: 'ok' }, { bookmaker: 'Hard Rock', status: 'temporarily_unavailable', retryable: true, nextAction: 'retry_later', reason: 'x', retryAfter: 2 }], legs: [], hasMore: false }]);
     const books = await client.getSgpBookmakers('basketball');
     assert.equal(books[0].maxLegs, 10);
     assert.equal(calls[0].url.pathname, '/v3/sgp/bookmakers');
     assert.deepEqual(q(0), { sport: 'basketball', apiKey: 'secret' });
-    const listed = await client.getSgpLegs({ eventId: 1, bookmakers: ['DraftKings', 'Hard Rock'], markets: ['ML', 'Totals'], limit: 50, skip: 10 });
-    assert.deepEqual(listed.bookmakers.map((b) => [b.bookmaker, b.status, b.nextAction]), [['DraftKings', 'ok', undefined], ['Hard Rock', 'temporarily_unavailable', 'retry_later']]);
+    const listed = await client.getSgpLegs({ eventId: 1, bookmakers: ['BetRivers', 'Hard Rock'], markets: ['ML', 'Totals'], limit: 50, skip: 10 });
+    assert.deepEqual(listed.bookmakers.map((b) => [b.bookmaker, b.status, b.nextAction]), [['BetRivers', 'ok', undefined], ['Hard Rock', 'temporarily_unavailable', 'retry_later']]);
     assert.equal(calls[1].url.pathname, '/v3/sgp/legs');
-    assert.deepEqual(q(1), { eventId: '1', bookmakers: 'DraftKings,Hard Rock', markets: 'ML,Totals', limit: '50', skip: '10', apiKey: 'secret' });
+    assert.deepEqual(q(1), { eventId: '1', bookmakers: 'BetRivers,Hard Rock', markets: 'ML,Totals', limit: '50', skip: '10', apiKey: 'secret' });
   });
 
   test('quoteSgp POSTs a JSON body with the key in the query', async () => {
-    const quote = { bookmaker: 'DraftKings', status: 'ok', price: '3.38', legsMultiplied: '3.50' };
+    const quote = { bookmaker: 'BetRivers', status: 'ok', price: '3.38', legsMultiplied: '3.50' };
     const { client, calls } = setup([{ eventId: 1, quotes: [quote] }]);
-    const res = await client.quoteSgp({ eventId: 1, bookmakers: ['DraftKings'], legs: [{ legId: '1|ML|||home' }, { legId: '1|Totals|221.5||over', expectedPrice: '1.95' }] });
+    const res = await client.quoteSgp({ eventId: 1, bookmakers: ['BetRivers'], legs: [{ legId: '1|ML|||home' }, { legId: '1|Totals|221.5||over', expectedPrice: '1.95' }] });
     assert.equal(res.quotes[0].price, '3.38');
     assert.equal(calls[0].init.method, 'POST');
     assert.equal(calls[0].url.pathname, '/v3/sgp/quote');
     assert.equal(calls[0].url.searchParams.get('apiKey'), 'secret');
-    assert.deepEqual(JSON.parse(calls[0].init.body), { eventId: 1, bookmakers: 'DraftKings', legs: [{ legId: '1|ML|||home' }, { legId: '1|Totals|221.5||over', expectedPrice: '1.95' }] });
+    assert.deepEqual(JSON.parse(calls[0].init.body), { eventId: 1, bookmakers: 'BetRivers', legs: [{ legId: '1|ML|||home' }, { legId: '1|Totals|221.5||over', expectedPrice: '1.95' }] });
   });
 });
 
