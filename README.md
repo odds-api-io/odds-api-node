@@ -476,6 +476,7 @@ An API key from a paid plan is required. Rate limits, bookmaker selection and We
 
 This is the official SDK for Odds-API.io. This tool is for informational purposes only and should not be used as the sole basis for betting decisions.
 
+Odds-API.io is an independent data service, not affiliated with, endorsed or sponsored by any bookmaker. Bookmaker names identify the source of the prices and belong to their owners.
 
 ## Citation
 
