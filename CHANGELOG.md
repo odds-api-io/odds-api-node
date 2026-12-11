@@ -1,5 +1,13 @@
 # Changelog
 
+## 1.6.5 (2026-12-11)
+
+### Docs
+- Bookmaker trademark notice in the README.
+
+### Metadata
+- Dropped bookmaker brand keywords from the package keywords.
+
 ## 1.6.4 (2026-12-08)
 
 ### Docs
