@@ -1,5 +1,10 @@
 # Changelog
 
+## 1.6.6 (2026-12-18)
+
+### Added
+- `WsClockMessage` and the `clock` WebSocket event: the server sends the current match clock of each live event every 30 seconds on the `scores` and `status` channels. Count forward from `playedSeconds` while `running` is true and resync on every clock.
+
 ## 1.6.5 (2026-12-11)
 
 ### Docs
