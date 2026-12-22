@@ -1,6 +1,6 @@
 {
   "name": "odds-api-io",
-  "version": "1.6.6",
+  "version": "1.6.7",
   "description": "Official Node.js and TypeScript SDK for the Odds-API.io sports betting odds API: real-time odds API for 500+ bookmakers, REST and WebSocket",
   "keywords": [
     "odds api",
@@ -33,7 +33,7 @@
   ],
   "author": "Odds-API.io",
   "license": "MIT",
-  "homepage": "https://github.com/odds-api-io/odds-api-node#readme",
+  "homepage": "https://odds-api.io",
   "repository": {
     "type": "git",
     "url": "git+https://github.com/odds-api-io/odds-api-node.git"
